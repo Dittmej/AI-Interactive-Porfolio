@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive portfolio for Jennifer Dittmer - Marketing Professional & Educator with expertise in Bahamian hospitality and digital marketing innovation.">
+    <meta name="keywords" content="Jennifer Dittmer, Marketing Professional, Bahamas Marketing, Digital Marketing, MDEI Waterloo, Hospitality Marketing">
+    <meta name="author" content="Jennifer Dittmer">
+    <meta property="og:title" content="Jennifer Dittmer - Marketing Professional">
+    <meta property="og:description" content="Interactive AI assistant showcasing marketing expertise for the Bahamian hospitality industry">
+    <meta property="og:type" content="website">
+    <meta http-equiv="Permissions-Policy" content="browsing-topics=()")>
+    <title>Jennifer Dittmer - Marketing Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .message.user {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            line-height: 1.5;
+        }
+
+        .bot .message-content {
+            background: white;
+            border: 1px solid #e0e0e0;
+            margin-left: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            flex-shrink: 0;
+        }
+
+        .suggested-questions {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .suggested-questions h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1em;
+        }
+
+        .question-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-btn {
+            background: #f0f0f0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .question-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .follow-up {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #f8f9ff;
+            border-left: 3px solid #667eea;
+            border-radius: 5px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .follow-up strong {
+            color: #667eea;
+        }
+
+        .input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #667eea;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            font-weight: 500;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 20px;
+            margin-left: 50px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            animation: typing 1.4s infinite;
+        }
+
+        .dot:nth-child(2) { animation-delay: 0.2s; }
+        .dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .question-buttons {
+                flex-direction: column;
+            }
+
+            .question-btn {
+                width: 100%;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Jennifer Dittmer</h1>
+            <p>Marketing Professional & Educator</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="message bot">
+                    <div class="avatar">JD</div>
+                    <div class="message-content">
+                        Hi! I'm Jennifer's AI assistant. I'm here to help you learn more about her background, experience, and what makes her an exceptional marketing professional for the Bahamian market. Feel free to ask me anything about her qualifications, projects, or career goals!
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+
+            <div class="suggested-questions">
+                <h3>Try asking me:</h3>
+                <div class="question-buttons" id="questionButtons">
+                    <button class="question-btn" onclick="askQuestion('What are her key marketing achievements?')">What are her key marketing achievements?</button>
+                    <button class="question-btn" onclick="askQuestion('Why is she perfect for Bahamian hospitality?')">Why is she perfect for Bahamian hospitality?</button>
+                    <button class="question-btn" onclick="askQuestion('Tell me about her Master\'s program at Waterloo')">Tell me about her Master's program at Waterloo</button>
+                    <button class="question-btn" onclick="askQuestion('How can she help grow tourism revenue?')">How can she help grow tourism revenue?</button>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <input type="text" class="input-field" id="userInput" placeholder="Ask me about Jennifer's experience..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let conversationHistory = [];
+        let lastTopic = null;
+        let responseVariationIndex = {};
+
+        const responses = {
+            "achievements": [
+                "Jennifer's standout achievement was reaching the semi-finals of the Google Marketing Challenge, placing in the top 40 out of over 3,000 global competitors. Combined with her current Master's in Digital Experience Innovation at Waterloo, this demonstrates world-class digital marketing expertise that's crucial for competing in today's tourism market.",
+                "At Grand Hyatt Baha Mar, Jennifer successfully managed a multi-million dollar resort's entire digital presence, including website optimization that increased direct bookings and social media campaigns that enhanced brand visibility across international markets. Her ongoing MDEI studies at Waterloo add cutting-edge digital innovation expertise to this proven track record.",
+                "Her academic achievement of President's Honour Roll (4.12/4.2 GPA) combined with her Google Challenge success and current Master's studies at one of Canada's top tech universities shows she excels in both theoretical knowledge and practical application - exactly what The Bahamas needs to elevate its marketing talent."
+            ],
+            "bahamian_market": [
+                "Jennifer spent four years at Grand Hyatt Baha Mar, giving her deep understanding of Bahamian tourism patterns, guest preferences, and seasonal marketing strategies. She knows how to navigate the unique challenges of Caribbean luxury hospitality marketing.",
+                "Her experience at one of The Bahamas' flagship properties means she understands the competitive landscape, knows the key travel trade partners, and has established relationships within the industry that would be invaluable to any Bahamian employer.",
+                "The Bahamas tourism industry generated $2.8 billion in 2019 pre-COVID. Jennifer's proven track record in this exact market, combined with her current knowledge of post-pandemic travel trends, positions her perfectly to help properties maximize their recovery and growth."
+            ],
+            "digital_tools": [
+                "Jennifer is proficient in enterprise-level platforms including CQ5 (Adobe Experience Manager) and Omniture (Adobe Analytics), which are industry standards for luxury hospitality brands. She also manages Google Ads campaigns and has deep SEO expertise. Her current MDEI Master's program at Waterloo is expanding her expertise in emerging digital experience technologies.",
+                "Her social media management spans Facebook, Twitter, Pinterest, and YouTube, with experience in content creation, professional photography coordination, and community management. She understands how to showcase tropical destinations visually to drive bookings, enhanced by her current studies in digital experience innovation.",
+                "Beyond the standard tools, Jennifer brings both industry experience and cutting-edge academic knowledge from her Master's program at Waterloo, giving her insight into future trends in customer experience design and digital transformation that traditional marketers might miss."
+            ],
+            "revenue_growth": [
+                "Jennifer's SEO and digital advertising expertise directly impacts bottom-line results. Her Google Challenge success proves she can optimize campaigns for maximum ROI, while her Grand Hyatt experience shows she can scale these strategies for major resort properties.",
+                "At Grand Hyatt Baha Mar, her digital marketing efforts contributed to establishing the property as a premier Caribbean destination during a crucial launch period. Her website optimization and social media campaigns helped drive both direct bookings and brand recognition.",
+                "The Bahamas competes with destinations like Jamaica, Barbados, and Turks & Caicos. Jennifer's combination of local market knowledge and global marketing expertise helps Bahamian properties stand out in this competitive Caribbean tourism landscape."
+            ],
+            "teaching_value": [
+                "Jennifer brings real Bahamian case studies to the classroom, having worked at Grand Hyatt Baha Mar. She can train the next generation of Bahamian marketing professionals using actual examples from the country's flagship tourism properties.",
+                "Her curriculum development skills at Fanshawe College, combined with her industry experience, make her uniquely qualified to develop hospitality marketing programs tailored specifically to The Bahamas' needs and opportunities.",
+                "The Bahamas benefits when its tourism workforce is trained locally by someone who understands both global best practices and local market realities. Jennifer bridges that gap perfectly."
+            ],
+            "masters_program": [
+                "Jennifer is currently pursuing her Master's in Digital Experience Innovation (MDEI) at the University of Waterloo, one of Canada's top technology universities. This cutting-edge program focuses on the intersection of technology, design, and user experience - exactly what modern hospitality marketing demands.",
+                "The MDEI program at Waterloo combines advanced digital strategy with innovation methodologies, giving Jennifer access to the latest research in customer experience design, digital transformation, and emerging technologies that will revolutionize tourism marketing in The Bahamas.",
+                "Her current Master's studies enhance her already proven track record by adding academic rigor and research capabilities to her practical experience. She's not just keeping up with industry trends - she's studying the future of digital customer experiences."
+            ],
+            "salary_expectations": [
+                "Jennifer's compensation expectations are aligned with her senior-level experience and proven track record in the Bahamian market. Having worked at a flagship property like Grand Hyatt Baha Mar, she understands local market standards for experienced marketing professionals.",
+                "Her salary range reflects her dual value as both an experienced practitioner and an academic, typically positioning her competitively within the senior marketing manager to director level range for major Bahamian hospitality properties."
+            ],
+            "availability": [
+                "Jennifer is committed to relocating to The Bahamas and has the flexibility to start within a reasonable timeframe. Her previous successful work experience in The Bahamas demonstrates her ability to adapt quickly to the local environment.",
+                "As someone who has worked in The Bahamas before, she doesn't need the typical adjustment period that international candidates might require. She can be productive immediately."
+            ],
+            "work_authorization": [
+                "Jennifer has previous work experience in The Bahamas at Grand Hyatt Baha Mar, which demonstrates her ability to secure appropriate work authorization. Her established history in the Bahamian job market is a significant advantage for employers.",
+                "Her proven track record of successful employment in The Bahamas, combined with her specialized skills in high-demand areas like digital marketing and education, positions her well for work permit considerations."
+            ],
+            "personality_fit": [
+                "Jennifer's community involvement - coaching youth hockey and serving as Parent Council Co-Chair - shows she's someone who invests in her community. This collaborative spirit and leadership approach would translate well to team environments in Bahamian organizations.",
+                "Her combination of marathon training, academic achievement, and professional success demonstrates persistence, goal-setting, and work-life balance - qualities that make for strong long-term employees who contribute positively to workplace culture."
+            ],
+            "concerns": [
+                "Some might wonder about the gap between her Grand Hyatt Baha Mar role (2014-2018) and now. That period has been incredibly valuable - she's been developing cutting-edge curriculum, staying current with marketing trends, and gaining academic credentials including her current Master's in Digital Experience Innovation at Waterloo that make her even more valuable to industry employers.",
+                "Her transition from industry to academia and back isn't a career change - it's career enhancement. She brings the best of both worlds: current industry knowledge plus advanced academic training in digital innovation from one of Canada's top tech universities."
+            ]
+        };
+
+        const synonyms = {
+            'achievement': ['accomplishment', 'success', 'award', 'recognition', 'milestone'],
+            'bahamian': ['bahamas', 'caribbean', 'local', 'nassau', 'paradise island'],
+            'digital': ['online', 'internet', 'web', 'social media', 'seo'],
+            'revenue': ['money', 'profit', 'income', 'sales', 'roi', 'bookings'],
+            'teaching': ['education', 'professor', 'academic', 'classroom', 'curriculum'],
+            'masters': ['master', 'degree', 'graduate', 'university', 'mdei', 'waterloo'],
+            'salary': ['compensation', 'pay', 'money', 'wage', 'package'],
+            'available': ['start', 'begin', 'timing', 'when'],
+            'authorization': ['permit', 'visa', 'legal', 'work permit'],
+            'personality': ['culture', 'fit', 'team', 'person', 'character'],
+            'concern': ['worry', 'question', 'doubt', 'issue', 'problem']
+        };
+
+        const followUpQuestions = {
+            'achievements': [
+                'Would you like to know more about her Google Challenge strategy?',
+                'Interested in specific results from her Grand Hyatt campaigns?'
+            ],
+            'bahamian_market': [
+                'Want to know about her relationships in the Bahamian tourism industry?',
+                'Curious about her insights on post-COVID tourism recovery?'
+            ],
+            'digital_tools': [
+                'Would you like examples of her social media campaign results?',
+                'Interested in her approach to marketing automation?'
+            ],
+            'revenue_growth': [
+                'Want to know her approach to measuring marketing ROI?',
+                'Curious about her competitive analysis methods?'
+            ],
+            'teaching_value': [
+                'Would you like to know about her curriculum development approach?',
+                'Interested in how she combines industry and academic perspectives?'
+            ],
+            'masters_program': [
+                'Want to know how her MDEI studies apply to hospitality marketing?',
+                'Curious about the cutting-edge technologies she\'s learning?'
+            ]
+        };
+
+        function normalizeText(text) {
+            return text.toLowerCase().replace(/[^\w\s]/g, ' ').split(/\s+/);
+        }
+
+        function findSynonyms(word) {
+            for (let key in synonyms) {
+                if (key === word || synonyms[key].includes(word)) {
+                    return [key, ...synonyms[key]];
+                }
+            }
+            return [word];
+        }
+
+        function analyzeQuestion(question) {
+            const words = normalizeText(question);
+            const expandedWords = [];
+            
+            words.forEach(word => {
+                expandedWords.push(...findSynonyms(word));
+            });
+
+            const categories = {
+                achievements: ['achievement', 'accomplishment', 'success', 'google', 'challenge', 'award'],
+                bahamian_market: ['bahamian', 'bahamas', 'caribbean', 'local', 'market', 'perfect'],
+                digital_tools: ['digital', 'tool', 'software', 'platform', 'seo', 'social', 'media'],
+                revenue_growth: ['revenue', 'growth', 'money', 'roi', 'booking', 'profit', 'sales'],
+                teaching_value: ['teaching', 'education', 'professor', 'student', 'curriculum'],
+                masters_program: ['master', 'masters', 'mdei', 'waterloo', 'university', 'degree', 'program'],
+                salary_expectations: ['salary', 'compensation', 'pay', 'money', 'wage'],
+                availability: ['available', 'start', 'when', 'timing'],
+                work_authorization: ['authorization', 'permit', 'visa', 'legal'],
+                personality_fit: ['personality', 'culture', 'fit', 'team', 'person'],
+                concerns: ['concern', 'worry', 'gap', 'transition', 'problem']
+            };
+
+            let bestMatch = null;
+            let maxScore = 0;
+
+            for (let category in categories) {
+                let score = 0;
+                categories[category].forEach(keyword => {
+                    if (expandedWords.includes(keyword)) {
+                        score += 1;
+                    }
+                });
+                
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatch = category;
+                }
+            }
+
+            return bestMatch || 'general';
+        }
+
+        function getResponse(category) {
+            if (!responses[category]) {
+                return "That's a great question! Jennifer brings proven success in the Bahamian hospitality market from her time at Grand Hyatt Baha Mar, combined with cutting-edge marketing education. She's particularly passionate about helping The Bahamas' tourism industry compete globally while contributing to local educational development. Is there a specific aspect of her Bahamian experience you'd like to know more about?";
+            }
+
+            if (!responseVariationIndex[category]) {
+                responseVariationIndex[category] = 0;
+            }
+
+            const response = responses[category][responseVariationIndex[category]];
+            responseVariationIndex[category] = (responseVariationIndex[category] + 1) % responses[category].length;
+
+            return response;
+        }
+
+        function addMessage(content, isUser = false, followUp = null) {
+            const messagesContainer = document.getElementById('messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            if (isUser) {
+                messageDiv.innerHTML = `<div class="message-content">${content}</div>`;
+            } else {
+                let messageContent = `
+                    <div class="avatar">JD</div>
+                    <div class="message-content">
+                        ${content}
+                        ${followUp ? `<div class="follow-up"><strong>Follow-up:</strong> ${followUp}</div>` : ''}
+                    </div>
+                `;
+                messageDiv.innerHTML = messageContent;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function updateSuggestedQuestions(lastCategory) {
+            const questionButtons = document.getElementById('questionButtons');
+            const suggestions = [
+                "What specific results has she achieved?",
+                "How does she understand Bahamian tourism trends?",
+                "What's her approach to digital marketing ROI?",
+                "Tell me about her community involvement"
+            ];
+
+            if (followUpQuestions[lastCategory]) {
+                suggestions.splice(0, 2, ...followUpQuestions[lastCategory]);
+            }
+
+            questionButtons.innerHTML = '';
+            suggestions.forEach(question => {
+                const button = document.createElement('button');
+                button.className = 'question-btn';
+                button.textContent = question;
+                button.onclick = () => askQuestion(question);
+                questionButtons.appendChild(button);
+            });
+        }
+
+        function calculateTypingDelay(response) {
+            const baseDelay = 1000;
+            const wordsPerMinute = 40;
+            const wordCount = response.split(' ').length;
+            return baseDelay + (wordCount / wordsPerMinute) * 60 * 200; // 200ms per word at 40 WPM
+        }
+
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'block';
+            document.getElementById('messages').scrollTop = document.getElementById('messages').scrollHeight;
+        }
+
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, true);
+                input.value = '';
+                
+                conversationHistory.push({type: 'user', content: message});
+                
+                const category = analyzeQuestion(message);
+                const response = getResponse(category);
+                const followUp = followUpQuestions[category] ? followUpQuestions[category][Math.floor(Math.random() * followUpQuestions[category].length)] : null;
+                
+                showTyping();
+                
+                const typingDelay = calculateTypingDelay(response);
+                
+                setTimeout(() => {
+                    hideTyping();
+                    addMessage(response, false, followUp);
+                    conversationHistory.push({type: 'bot', content: response, category: category});
+                    lastTopic = category;
+                    updateSuggestedQuestions(category);
+                }, typingDelay);
+            }
+        }
+
+        function askQuestion(question) {
+            document.getElementById('userInput').value = question;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Focus input on load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('userInput').focus();
+        });
+    </script>
+</body>
+</html>
